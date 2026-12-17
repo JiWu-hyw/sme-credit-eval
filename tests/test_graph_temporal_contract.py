@@ -77,8 +77,8 @@ def main():
         # 结构基线随并列层升版：v2.0 37/33 → v2.1 40/37（新增 3 表 4 视图）
         # → v2.2 42/37（新增 2 表 0 视图：ads_graph_node_ts / ads_graph_edge_ts 时序图并列层）。
         # 差值必须严格等于对应并列层，不得借升版改动物理图。
-        assert (n_tab, n_view) in ((37, 33), (40, 37), (42, 37), (42, 38)), (
-            "结构漂移 %d 表 / %d 视图（允许 37/33、40/37、42/37 或 42/38 v3.0）" % (n_tab, n_view))
+        assert (n_tab, n_view) in ((37, 33), (40, 37), (42, 37), (42, 38), (43, 38)), (
+            "结构漂移 %d 表 / %d 视图（允许 37/33、40/37、42/37、42/38 v3.0 或 43/38 v3.0窗口特征）" % (n_tab, n_view))
         if (n_tab, n_view) == (40, 37):
             obj = {r[0] for r in cur.execute(
                 "SELECT name FROM sqlite_master WHERE type IN ('table','view') "

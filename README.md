@@ -436,7 +436,7 @@ SELECT * FROM v_feature_coverage_effective
 
 ### 6.6 数据获取
 
-数据库 315 MB（当前工作库 **v3.0：42 表 / 38 视图 / 1,105 列**；VACUUM 交付快照 304 MB），含 3,000 家真实企业明细，不入 Git 历史，走 **[Releases](../../releases/latest)** 附件：
+数据库 315 MB（当前工作库 **v3.1：43 表 / 38 视图 / 1,148 列**；VACUUM 交付快照见 05_数据库/README.md），含 3,000 家真实企业明细，不入 Git 历史，走 **[Releases](../../releases/latest)** 附件：
 
 ```bash
 curl -L -O https://github.com/JiWu-hyw/sme-credit-eval/releases/latest/download/zjtech_credit_data.zip
@@ -475,7 +475,7 @@ mkdir -p data/db && cp 05_数据库/zjtech_credit.db data/db/
 **未并入 `ads_graph_node` 主图**，29 帧时序切面与图契约数字未变，
 `G-GRAPH-01` 只改判 `partial_closed`（SKU 级仍缺）；数据字典 997 → 1068 列，
 报告见 `deliverables/01_算法端/product_node_report.md`。
-**v3.0（当前，42 表 / 38 视图 / 1,105 列）** 全量扩样：样本 500 → **3,000 家**
+**v3.0（42 表 / 38 视图 / 1,105 列）** 全量扩样：样本 500 → **3,000 家**
 （`dim_enterprise.is_sample` = '1' 为原 500 家、'0' 为新增 2,500 家），标签并表到 **1,675 家**
 （资质存续 1,568 / 断档 107，`definition_ver = qual_survival_proxy_v3.0`）。训练主表
 `ads_model_dataset` 物理扩到 3,000 行，其中 1,675 家入模（train 1,165 / val 251 / test 259，

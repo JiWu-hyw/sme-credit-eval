@@ -211,7 +211,7 @@ def main():
             QCC_ODS_BASELINE = {"ods_qcc_annual", "ods_qcc_cert",
                                 "ods_qcc_honor", "ods_qcc_shareholder"}
             # v3.0 全量扩样：42 表 / 38 视图，均为扩样新增对象，不触碰事实表 / 主档结构。
-            assert len(tables) in (34, 37, 40, 42), "事实表数被改动：%d" % len(tables)
+            assert len(tables) in (34, 37, 40, 42, 43), "事实表数被改动：%d" % len(tables)
             if len(tables) == 37:
                 assert V20_TABLES <= set(tables), (
                     "v2.0 三张 A 轴贴源表不全：%r" % (V20_TABLES - set(tables)))
@@ -229,7 +229,7 @@ def main():
                     "('v_product_node','v_enterprise_trademark_summary',"
                     "'v_six_entity_coverage','v_product_grade_cross')")}
                 assert len(v21v) == 4, "v2.1 四个并列视图不全：%r" % v21v
-            if len(tables) == 42:
+            if len(tables) in (42, 43):
                 assert V20_TABLES | V21_TABLES | V22_TABLES <= set(tables), (
                     "v2.2 时序图两张表不全：%r" % (V22_TABLES - set(tables)))
                 assert {t for t in tables if t.startswith("ods_qcc_")} == (
@@ -239,7 +239,7 @@ def main():
             assert cols >= 837, "字段数少于 A7 时点：%d" % cols
             ver = c.execute("SELECT version FROM meta_schema_version "
                             "ORDER BY applied_at DESC LIMIT 1").fetchone()[0]
-            assert ver in ("v1.8", "v1.9", "v2.0", "v2.1", "v2.2", "v3.0"), (
+            assert ver in ("v1.8", "v1.9", "v2.0", "v2.1", "v2.2", "v3.0", "v3.1"), (
                 "schema 版本异常：%s" % ver)
             assert c.execute("PRAGMA integrity_check").fetchone()[0] == "ok", \
                 "integrity_check 不通过"

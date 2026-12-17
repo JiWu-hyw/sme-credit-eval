@@ -73,13 +73,14 @@ def a_structure():
                       "AND name NOT LIKE 'sqlite_%'").fetchone()[0]
     n_view = c.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='view'").fetchone()[0]
     # v3.0 全量扩样新增 v_enterprise_expansion_3000 视图：42 表 / 38 视图。
-    assert (n_tab, n_view) in ((37, 33), (40, 37), (42, 37), (42, 38)), (
+    # v3.0 窗口技术特征落库新增 ods_window_tech_feature_3000 表：43 表 / 38 视图。
+    assert (n_tab, n_view) in ((37, 33), (40, 37), (42, 37), (42, 38), (43, 38)), (
         "结构漂移：%d 表 / %d 视图" % (n_tab, n_view))
     assert c.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
     assert not c.execute("PRAGMA foreign_key_check").fetchall(), "存在外键冲突"
     assert c.execute("SELECT version FROM meta_schema_version "
                      "ORDER BY rowid DESC LIMIT 1").fetchone()[0] in (
-        "v2.0", "v2.1", "v2.2", "v3.0")
+        "v2.0", "v2.1", "v2.2", "v3.0", "v3.1")
     assert c.execute("SELECT COUNT(*) FROM meta_data_source WHERE "
                      "source_id='qcc_judicial_person'").fetchone()[0] == 1
     assert c.execute("SELECT COUNT(*) FROM meta_ingest_log WHERE "
@@ -268,8 +269,8 @@ def j_report_matches_db():
 def k_data_dictionary():
     rows = list(csv.DictReader((OUT / "data_dictionary.csv").open(
         encoding="utf-8-sig", newline="")))
-    # v3.0 全量扩样 1105 列；v3.0 高企证书4列落库后 1109 列。
-    assert len(rows) in (1105, 1109), "数据字典字段数应为 1105 或 1109，实得 %d" % len(rows)
+    # v3.0 全量扩样 1105 列；高企证书4列 1109；窗口技术特征（ods 23 列+宽表 8 列）1148 列。
+    assert len(rows) in (1105, 1109, 1148), "数据字典字段数应为 1105/1109/1148，实得 %d" % len(rows)
     for name in ("ods_qcc_judicial", "ods_qcc_person", "ods_qcc_axis_a_snapshot",
                  "v_axis_a_judicial", "v_enterprise_person_summary",
                  "v_axis_a_compound_event", "v_axis_a_grade_cross"):

@@ -300,6 +300,32 @@ FEATURE_NOTES = {
     "n_patent_collab": "合作申请专利数（申请人为多家）",
     **{k: v for k, v in TABLE_NOTES.get("dws_tech_feature", {}).items()},
     **{k: v for k, v in TABLE_NOTES.get("dws_growth_feature", {}).items()},
+    # ---- v3.1 窗口技术特征（cohort 认定时点口径，2026-12-17 落库）----
+    # 源：3000家_IPC特征_窗口版_含发明占比授权率.csv / 3000家_技术特征.csv /
+    #     3000家_窗口内专利特征.csv / 3000家_数据整合总表.xlsx（名称与库 100% 直匹）
+    # 同时供 ads_model_dataset 8 个 _w 列、ods_window_tech_feature_3000 贴源列、
+    # v_model_dataset_flat 视图列取说明（note_for / view_note_for 的特征复用层）
+    "as_of_year": "观测截止年；窗口口径为 cohort 认定时点，与 due_minus_1（到期前一年）不同",
+    "n_ipc_subclass_w": "窗口内 IPC 小类数（cohort 口径）；全量覆盖 3000/3000",
+    "tech_breadth_entropy_w": "窗口内 IPC 小类香农熵（cohort 口径）；覆盖 2856/3000",
+    "n_ipc_section_w": "窗口内 IPC 部数（cohort 口径）；全量覆盖",
+    "n_ipc_maingroup_w": "窗口内 IPC 大组数（cohort 口径）；全量覆盖",
+    "ipc_query_patent_count": "IPC 特征查询命中的专利数（cohort 窗口口径）",
+    "n_inventor_w": "窗口内去重发明人数（cohort 口径）；覆盖 2878/3000",
+    "n_grant_window": "窗口内授权专利数（cohort 口径）",
+    "tech_conversion_w": "窗口内技术转化率（授权/申请，cohort 口径）",
+    "core_staff_stability_w": "窗口内核心人员稳定性（1−近3年均值流失率，cohort 口径）；覆盖 2246/3000",
+    "staff_churn_3y_avg": "近 3 年人员流失率均值（cohort 口径）；覆盖 2246/3000",
+    "churn_years": "流失率计算实际用到的年数（不足 3 年按实有年数）",
+    "patent_window_count": "窗口内专利数（截至 cohort 认定时点，企查查口径）；全量覆盖",
+    "patent_window_invention": "窗口内发明专利数（cohort 口径）",
+    "patent_window_invention_ratio": "窗口内发明专利占比（cohort 口径）",
+    "patent_window_grant": "窗口内授权专利数（cohort 口径）",
+    "patent_window_grant_rate": "窗口内专利授权率（cohort 口径）",
+    "qcc_patent_count": "企查查口径专利总数（全期，用于与窗口值对照）",
+    "src_ipc": "贴源追溯：IPC 特征来源文件名",
+    "src_tech": "贴源追溯：技术特征来源文件名",
+    "src_pat": "贴源追溯：窗口专利特征来源文件名",
 }
 
 
@@ -325,6 +351,15 @@ TABLE_COMMENTS = {
                          "按建元年归入 1992–2026 共 29 个时间切片，节点时序化率 100%，year_source 可溯源",
     "ads_graph_edge_ts": "时序图边年度切片：四类关系边（invented_by/belongs_ipc/files_patent/funded_by）"
                          "按时点年份时序化、tech_similar 标 global_snapshot 全期快照，边时序化率 94.9%",
+    "ods_window_tech_feature_3000": (
+        "v3.0 窗口技术特征原始落地（2026-12-17）：三源并排一行一企业，"
+        "时点口径 = cohort（认定年），与 asof cohort 视图 1675/1675 吻合。"
+        "IPC 5 列 + 发明人数 + 窗口专利 5 列 + 人员稳定性/流失率，"
+        "来源 3000家_IPC特征_窗口版_含发明占比授权率.csv / 3000家_技术特征.csv / "
+        "3000家_窗口内专利特征.csv（名称与库 100% 直匹）。"
+        "宽表 8 个窗口列由本表派生；v3.1 起不写 ads_feature_asof 长表"
+        "（避免把 cohort 锚点从 1675 扩到 3000，破坏 3350 锚点 as-of 契约）"
+    ),
 }
 
 
@@ -468,6 +503,16 @@ VIEW_NOTES["v_model_train_ready"] = {
     "grant_rate": "as-of 授权率（曾授权 + 审结期过滤）；单变量 AUC 0.5185（无判别力）。"
                   "⚠️ 2021 队列 160 家**全为 1.0**，跨队列混训会退化成队列哑变量，建议优先剔除",
     "core_staff_stability": "核心人员稳定性；覆盖率仅 78.2%，单变量 AUC 0.5227（无判别力）",
+    # ---- v3.0 窗口技术特征（cohort 认定时点口径，2026-12-17 落库）----
+    # 源：3000家_IPC特征_窗口版_含发明占比授权率.csv 等 3 份（名称 100% 匹配）
+    "n_ipc_subclass_w": "窗口内 IPC 小类数（cohort 认定时点口径）；全量覆盖 3000/3000",
+    "tech_breadth_entropy_w": "窗口内 IPC 小类香农熵（cohort 口径）；覆盖 2856/3000",
+    "n_ipc_section_w": "窗口内 IPC 部数（cohort 口径）；全量覆盖",
+    "n_ipc_maingroup_w": "窗口内 IPC 大组数（cohort 口径）；全量覆盖",
+    "n_inventor_w": "窗口内去重发明人数（cohort 口径，源 3000家_技术特征.csv）；覆盖 2878/3000",
+    "core_staff_stability_w": "窗口内核心人员稳定性（1−近3年均值流失率，cohort 口径）；覆盖 2246/3000",
+    "staff_churn_3y_avg": "近 3 年人员流失率均值（cohort 口径）；覆盖 2246/3000",
+    "patent_window_count": "窗口内专利数（cohort 认定时点为止，源企查查口径）；全量覆盖",
 }
 
 
