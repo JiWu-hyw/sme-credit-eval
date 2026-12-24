@@ -1,8 +1,8 @@
 """把 deliverables/ 下各目录打成一个完整交付 zip（含数据库）。
 
 分两个包：
-    wenlv_full_delivery_YYYYMMDD.zip   全量，含 05_数据库（约 60–70 MB）
-    wenlv_delivery_YYYYMMDD.zip        轻量，不含库（约 210 KB），微信/邮件能发
+    xinmiao_full_delivery_YYYYMMDD.zip   全量，含 05_数据库（约 60–70 MB）
+    xinmiao_delivery_YYYYMMDD.zip        轻量，不含库（约 210 KB），微信/邮件能发
 
 为什么分两个：104 MB 的库压完还有几十 MB，很多聊天工具发不出去；但接收方
 真要自己写 SQL 又必须有库。所以两者并存，文件名上区分清楚。
@@ -69,8 +69,8 @@ def pack(zip_name: str, parts, compresslevel: int = 9) -> dict:
 
 if __name__ == "__main__":
     stamp = datetime.now().strftime("%Y%m%d")
-    for name, parts in [("wenlv_delivery_%s.zip" % stamp, LIGHT_PARTS),
-                        ("wenlv_full_delivery_%s.zip" % stamp, FULL_PARTS)]:
+    for name, parts in [("xinmiao_delivery_%s.zip" % stamp, LIGHT_PARTS),
+                        ("xinmiao_full_delivery_%s.zip" % stamp, FULL_PARTS)]:
         r = pack(name, parts)
         print("📦 %-38s %3d 个文件  %8.2f MB  testzip=%s"
               % (os.path.basename(r["path"]), r["n"], r["mb"], r["bad"]))
