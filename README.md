@@ -495,11 +495,12 @@ excluded 1,325）；as-of 宽表与融资旁路各 3,350 行；异质图 177,840
 > **打包节奏（约定）**：`deliverables/` 里的**散文件随时整合到最新**——目前 01/03/04/05
 > 目录与数据字典、说明书、报告、数据库一致性快照均已同步到 **v3.2**（44 表 / 38 视图 / 1,363 列）；
 > 2026-12-24 数据侧 s109 整合成果（214 列贴源表）+ 窗口口径修正落库并同步散文件。
-> **三件套 zip 仍冻结在 v3.1**（`zjtech_credit_data.zip` 59.89 MB / 13 条目，另两个 wenlv 包），
-> 按「散文件随时整合、最后一次性打包」约定不重打；SHA-256 见 `deliverables/RELEASE_v1.8.0.md` §2。
+> **2026-12-24 已按 v3.2 重打三件套**：`zjtech_credit_data.zip`（13 条目）、
+> `wenlv_full_delivery_20261224.zip`、`wenlv_delivery_20261224.zip`；
+> 体积与 SHA-256 见 `deliverables/RELEASE_v1.8.0.md` §2，历史 20261119 包原地保留。
 > GitHub 已发布的 **v1.7.0** 附件是 **v3.0** 快照、保持不变不覆盖；
 > **v1.8.0 待用户在网页端发布**（教程见 `Release_v1.8.0_上传教程.md`），
-> 发布后 `releases/latest/download/zjtech_credit_data.zip` 才指向 v3.1；最终发布前统一重打一次包对齐 v3.2。
+> 发布后 `releases/latest/download/zjtech_credit_data.zip` 才指向 v3.2。
 
 **2026-11-09 晚间修订（仍记 v1.9，不升版本）**：两个年度切片视图 `v_graph_slice_annual*`
 改为以 `ads_graph_edge` 为唯一边源，修掉旧定义与物理图 IPC 边差 19 条的同源 bug；
