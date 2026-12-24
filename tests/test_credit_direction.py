@@ -82,7 +82,7 @@ def main():
         # 未改 ads_label / 方向映射视图 / 训练入口，故 v1.9 起的版本都合规。
         ver = one("SELECT version FROM meta_schema_version "
                   "ORDER BY applied_at DESC LIMIT 1")
-        assert ver in ("v1.9", "v2.0", "v2.1", "v2.2", "v3.0", "v3.1"), (
+        assert ver in ("v1.9", "v2.0", "v2.1", "v2.2", "v3.0", "v3.1", "v3.2"), (
             "库版本 %s 不在方向纠正后的允许范围" % ver)
         assert one("SELECT COUNT(*) FROM v_model_train_ready_credit") == 1675, "训练视图不是 1675 行（v3.0 全量）"
 

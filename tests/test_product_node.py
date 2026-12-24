@@ -84,9 +84,9 @@ def a_structure():
         cols = sum(c.execute("SELECT COUNT(*) FROM pragma_table_info('%s')" % n)
                    .fetchone()[0] for n in objs)
         # 结构白名单：v2.1/v2.2 (42,37,1081)、v3.0 全量扩样 (42,38,1105)、
-        # v3.0 高企证书4列 (42,38,1109)；窗口技术特征 (43,38,1148)
-        assert (t, v, cols) in ((42, 37, 1081), (42, 38, 1105), (42, 38, 1109), (43, 38, 1148)), (
-            "结构 %r，期望 (42,37,1081)/(42,38,1105)/(42,38,1109)/(43,38,1148)" % ((t, v, cols),))
+        # v3.0 高企证书4列 (42,38,1109)；窗口技术特征 (43,38,1148)；v3.2 贴源整合 (44,38,1363)
+        assert (t, v, cols) in ((42, 37, 1081), (42, 38, 1105), (42, 38, 1109), (43, 38, 1148), (44, 38, 1363)), (
+            "结构 %r，期望 (42,37,1081)/(42,38,1105)/(42,38,1109)/(43,38,1148)/(44,38,1363)" % ((t, v, cols),))
         assert c.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert not c.execute("PRAGMA foreign_key_check").fetchall(), "外键冲突"
         for n in TABLES:
@@ -97,7 +97,7 @@ def a_structure():
                              (n,)).fetchone(), "缺视图 %s" % n
         assert c.execute("SELECT version FROM meta_schema_version "
                          "ORDER BY rowid DESC LIMIT 1").fetchone()[0] in (
-                             "v2.1", "v2.2", "v3.0", "v3.1")
+                             "v2.1", "v2.2", "v3.0", "v3.1", "v3.2")
         assert c.execute("SELECT COUNT(*) FROM meta_data_source WHERE source_id="
                          "'qcc_trademark'").fetchone()[0] == 1
     finally:
@@ -305,7 +305,7 @@ def k_registry_policy():
 def l_graph_contract():
     R = json.loads(read(OUT / "graph_temporal_contract.json"))
     # 契约随库升版重生成：v2.1 首版 → v3.0 全量扩样重算（切面 29→32 帧）
-    assert R["current_db_version"] in ("v2.1", "v2.2", "v3.0"), (
+    assert R["current_db_version"] in ("v2.1", "v2.2", "v3.0", "v3.1", "v3.2"), (
         "时序契约版本号与库不符：%r" % R["current_db_version"])
     assert R["annual_slice"]["n_years"] == 32, "v3.0 起切面应为 32 帧"
     P = R["six_entity_types"]["parallel_layer_v2_1"]
@@ -320,9 +320,9 @@ def l_graph_contract():
 
 def m_report_matches_db():
     R = json.loads(read(REPORT_JSON))
-    assert R["schema_version"] in ("v2.1", "v2.2", "v3.0", "v3.1")
+    assert R["schema_version"] in ("v2.1", "v2.2", "v3.0", "v3.1", "v3.2")
     st = R["structure"]
-    assert (st["tables"], st["views"], st["columns"]) in ((42, 37, 1081), (42, 38, 1105), (42, 38, 1109), (43, 38, 1148)), (
+    assert (st["tables"], st["views"], st["columns"]) in ((42, 37, 1081), (42, 38, 1105), (42, 38, 1109), (43, 38, 1148), (44, 38, 1363)), (
         "报告结构与库口径不符 %r" % st)
     assert (R["source"]["trademark_rows"], R["source"]["trademark_firms"],
             R["source"]["product_nodes"], R["source"]["service_classes"]) == (
@@ -368,8 +368,8 @@ def n_delivery_same_source():
     rows = list(csv.DictReader((OUT / "data_dictionary.csv").open(
         encoding="utf-8-sig", newline="")))
     n_cols = json.loads(read(REPORT_JSON))["structure"]["columns"]
-    assert len(rows) == n_cols and n_cols in (1105, 1109, 1148), (
-        "数据字典字段数 %d / 报告 %d（v3.0 应 1105/1109/1148，且与库/报告一致）" % (len(rows), n_cols))
+    assert len(rows) == n_cols and n_cols in (1105, 1109, 1148, 1363), (
+        "数据字典字段数 %d / 报告 %d（v3.0 应 1105/1109/1148/1363，且与库/报告一致）" % (len(rows), n_cols))
     for name in TABLES + VIEWS:
         g = [r for r in rows if r["对象名"] == name]
         assert g, "字典缺对象 %s" % name
